@@ -27,11 +27,11 @@ class DashboardView extends StatelessWidget {
           ),
         ],
       ),
-
       body: Obx(() {
         final products = productCtrl.products;
 
         int totalStock = products.fold(0, (sum, p) => sum + p.stock);
+
         List<ProductModel> lowStock = products
             .where((p) => p.stock < 10)
             .toList();
@@ -55,6 +55,21 @@ class DashboardView extends StatelessWidget {
               ],
 
               const SizedBox(height: 16),
+
+              // ✅ NEW BUTTON ADDED HERE
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.inventory),
+                  label: const Text("View Products"),
+                  onPressed: () {
+                    Get.toNamed(AppRoutes.productList);
+                  },
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
               const Text(
                 "Recently Added",
                 style: TextStyle(fontWeight: FontWeight.bold),
