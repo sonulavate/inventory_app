@@ -16,11 +16,18 @@ class DashboardView extends StatelessWidget {
         title: const Text("Inventory Dashboard"),
         actions: [
           IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            tooltip: "Sales",
+            onPressed: () => Get.toNamed(AppRoutes.sales),
+          ),
+          IconButton(
             icon: const Icon(Icons.add),
+            tooltip: "Add Product",
             onPressed: () => Get.toNamed(AppRoutes.addProduct),
           ),
         ],
       ),
+
       body: Obx(() {
         final products = productCtrl.products;
 
